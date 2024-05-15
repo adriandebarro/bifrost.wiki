@@ -37,37 +37,37 @@ Rayleigh's criterion is a key concept in the field of optics, particularly when 
 ##### Definition of criterion
 For a circlar apertuire the criterion can be expressed as follows: 
 
-![](../Pasted image 20240515173133.png)
-![](../Pasted image 20240515173237.png)
+![[../Pasted image 20240515173133.png]]
+![[../Pasted image 20240515173237.png]]
 
 So, to see further away, we would need bigger and bigger diamters for our telescopes, that is why interferometry is so powerful. 
 
 #### Interferometry 
 For a 2D array of antennas, we can do synthesis imaging. by combining the received signal from all antennas into beams, by having them act as a single virutal telescope. The virtual diameter given by the length of the farthest distance between the antennas. 
-![](../Pasted image 20240515173250.png)
+![[../Pasted image 20240515173250.png]]
 
 $A_k$ is the signal at station $k$ and $(A_i \star A_j)(\tau)$ is the cross-correlation. 
 
 Let us disect a little bit what is happening in the above equation. For a frequency $\upsilon$ we can compute the power spectrum. We are integrating over all time delays between two signals. This equation  is the frequency-domain representatio nbetween two signals $A_i$ and $A_j$. Therefore in essence by computing the cross crrelation and computing the sinusoidal waves that make up a particular frequency we can see in fourier domain, how these two signals correlate. Below is a breakdown of the whole equation: 
-![](../Pasted image 20240515173300.png)
+![[../Pasted image 20240515173300.png]]
 
 Of course this equaiton is assuming a continous signal, for a continously sampled signal. Whereas the vltage time-series from each antenna will be digitized and sampled at a given total bandiwdth B. 
 
 When digitising the received signal, we will have an input that varies between 2 and 12 bits stored in two's complement. Input signal is divided into F frequency channels. While the channel count is is decided on the application domain. The width of each channel is dependant o nthe $Nyquist-shannon theoreom$. 
 
 For Radio astronomy the processor that produces the power spectrum of an array of antennas os known as the correlator,. This would compute equation (1) directrly, therefore the cross correlation followed by the fourier transform. This approach is known as a lag correlator or XF (x signifies the correlation process and F signifies the fourier transfomr). For a correlator processing F frequency channels, from N stations this cales to $O(FN^2)$. Howwever cross correlation is analogous to the convolution theorem: 
-![](../Pasted image 20240515173335.png)
+![[../Pasted image 20240515173335.png]]
 and as such the power spectrum can be written as:
 
-![](../Pasted image 20240515173343.png)
+![[../Pasted image 20240515173343.png]]
 
 For all baselines, we have a summation over time, if we are integrating due to SNR
-![](../Pasted image 20240515173351.png)
+![[../Pasted image 20240515173351.png]]
 
 $S(\upsilon)$ is the correlation matricx and $X_t(\upsilon)$ is the vector of signals from N stations signal at time t. 
 
 The cross correlation matrix, is hermitian, aka diagonally symmetric, as such we do not need to compute all of it but only the top or bottom parts of it. 
-![](../Pasted image 20240515173355.png)
+![[../Pasted image 20240515173355.png]]
 
 #### Characterising the X-Engine
 
@@ -84,7 +84,7 @@ However, this ckan be improved futher:
 1. Instead of considering a single basleine, we consider a tile of baelines of size $mxn$. Thereis a significant data reuse between the baselines and we need only load a columne of longth n and a row of lingth m to satidy all input memory requirements
 2. Outputp memory traffic is suppressed by a factor of I if we do not store the accumulated result until we have completed calculations for all I samples. 
 	1. Where I is the integration length accross time (in our base implementation is 64 time samples)
-![](../Pasted image 20240515173405.png)
+![[../Pasted image 20240515173405.png]]
 
 
 This changes the arithmetic Intensity to the previously presented equation. Therefore, we only write once we have accumulated the resulting results. 
@@ -110,9 +110,9 @@ Overhead for creating and destroying threadfs is extrenmly small,m with context 
 Latency can be hidden by having many more threads active than there are cores, so that threeads that are stalled waiting for instruction to complete can be replaces with threads that are ready to execute.
 
 Hierarchy of the Fermi memory architecture:
-![](../Pasted image 20240515173414.png)
+![[../Pasted image 20240515173414.png]]
 
-![](../Pasted image 20240515173425.png)
+![[../Pasted image 20240515173425.png]]
 
 Above we have the memory architectures for the fermi, Pascal and Turing architectures. 
 
@@ -142,7 +142,7 @@ Need to compute the current GFLOPS Count for the kernel
 
 Disabling printf support in CUDA kernels and also using 32-bit pointers respectively. This reduces the requirejd registeur counts and improving the performance through higher occupancy.
 
-![](../Pasted image 20240515173440.png)
+![[../Pasted image 20240515173440.png]]
 
 
 In the table above the arithmetic intensity required to achieve peak performance when transferring data from each of the memory spaces is presented. There is the following assumption,.
@@ -218,12 +218,12 @@ The authros deploy the minimum required number of thread blocks, i.e., those whi
 
 Correlatio nmatrixc is tiled with squares of size $(R_xT_x \times R_yT_y)$ where $\vec{T} = (T_x T_y)$ is the 2 dimensional thread block size and $\vec{R} = (R_xR_y)$  is the 2 dimensional register tiling size. 
 
-Grid dimensions are set as follows:![](../Pasted image 20240515173457.png)
+Grid dimensions are set as follows:![[../Pasted image 20240515173457.png]]
 
 where $G_x$ is the number of required thread blocks per frequency channel and $G_y$ is trivially mapped to the frequency dimension
 
-The mapping from grid index $g_x \ \epsilon [0, G_x)$ to the 2-dimensional triangular block index $\vec{b} = (b_x, b_y)$   is given by:![](../Pasted image 20240515173507.png)![](../Pasted image 20240515173511.png)
-![](../Pasted image 20240515173552.png)
+The mapping from grid index $g_x \ \epsilon [0, G_x)$ to the 2-dimensional triangular block index $\vec{b} = (b_x, b_y)$   is given by:![[../Pasted image 20240515173507.png]]![[../Pasted image 20240515173511.png]]
+![[../Pasted image 20240515173552.png]]
 ##### Hardware-Managed Cache Implementation
 
 We wil lskip this section for the time being. 
@@ -239,5 +239,5 @@ All $T_xT_y$ threads should partake in memory transations to maximise latency hi
 
 To Satisfy this constraint: 
 
-![](../Pasted image 20240515173606.png)
+![[../Pasted image 20240515173606.png]]
 wherje V is the number of floats loaded per thread
