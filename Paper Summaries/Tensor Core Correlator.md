@@ -5,7 +5,7 @@ How it works:
 For each observed frequency channel, the correlator multiplies a matrix with filtered samples S by its own Hermition where S has size number of receives times the number of samples over which the correlation is integrated. 
 
 For computational reduction only the one side of the diganoal is computed and stored. 
-![[../Pasted image 20240515173751.png]]
+![[Pasted image 20240515173751.png]]
 
 Essentially each tensor core perfortmas the operation D = A * B + C
 
@@ -44,8 +44,8 @@ Another problem is, how to provide the tensor cores with data fast enought
 ## Performance and energy efficiency
 
 Performance and efficiency were compared to xGPU. 
-![[../Pasted image 20240515173757.png]]
-![[../Pasted image 20240515173810.png]]
+![[Pasted image 20240515173757.png]]
+![[Pasted image 20240515173810.png]]
 
 
 Top three curves show the performanc erof the Tensor Core Correlator as a function of the number of receivers, for 4, 8 and 16-bit input. Saw-Tooth patterns are caused by the work-distribution imbalances and redundant computations for non-multiplies of 64 or 64 recievers. The remaining two curves present the same performance results for the xGPU. 
