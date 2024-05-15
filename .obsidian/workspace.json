@@ -13,9 +13,29 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
                 "mode": "source",
                 "source": false
+              }
+            }
+          },
+          {
+            "id": "41f322e6178e0e79",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "Pasted image 20240515173757.png"
+              }
+            }
+          },
+          {
+            "id": "969c7f7641241622",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "Pasted image 20240515173751.png"
               }
             }
           }
@@ -65,7 +85,8 @@
               "state": {}
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -85,7 +106,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Home.md",
+                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +123,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Home.md",
+                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +146,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Home.md"
+                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md"
               }
             }
           }
@@ -149,9 +170,10 @@
   "active": "ce06190fd6c0de1e",
   "lastOpenFiles": [
     "Paper Summaries/Tensor Core Correlator.md",
-    "Pasted image 20240515173810.png",
     "Pasted image 20240515173757.png",
     "Pasted image 20240515173751.png",
+    "Home.md",
+    "Pasted image 20240515173810.png",
     "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
     "Pasted image 20240515173606.png",
     "Pasted image 20240515173552.png",
@@ -165,7 +187,6 @@
     "Paper Summaries",
     "Untitled.md",
     "Reports",
-    "Notes",
-    "Home.md"
+    "Notes"
   ]
 }

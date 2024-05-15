@@ -8,9 +8,9 @@ Each of the following reports contains the details of the introduced optimisatio
 
 
 Notes:
-1. Early Spec Summary for IRA
+1. [[IRA Technical Report]] (Early Summary)
 
 
 Optimisation Papers Summary:
-1. [[Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units]]Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units
-2. [[Tensor Core Correlator]]Tensor Core Correlator
+1. [[Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units]]
+2. [[Tensor Core Correlator]]
