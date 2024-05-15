@@ -12,5 +12,5 @@ Notes:
 
 
 Optimisation Papers Summary:
-1. Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units
-2. Tensor Core Correlator
+1. [[Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units]]Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units
+2. [[Tensor Core Correlator]]Tensor Core Correlator
