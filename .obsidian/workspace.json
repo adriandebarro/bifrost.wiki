@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
+                "file": "Reports/Isolated Kernels Results (Report 1).md",
                 "mode": "source",
                 "source": false
               }
@@ -68,7 +68,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "path:\"Reports-ncu/\" ",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -85,8 +85,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -106,7 +105,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
+                "file": "Reports/Isolated Kernels Results (Report 1).md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -123,7 +122,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
+                "file": "Reports/Isolated Kernels Results (Report 1).md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -146,7 +145,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md"
+                "file": "Reports/Isolated Kernels Results (Report 1).md"
               }
             }
           }
@@ -169,12 +168,24 @@
   },
   "active": "ce06190fd6c0de1e",
   "lastOpenFiles": [
+    "xGPU Implementation Details.md",
+    "Tensor-Core-Correlator.md",
+    "Accelerating-Radio-Astronomy-Cross-Correlation-with-Graphics-Processing-Units.md",
+    "Home.md",
+    "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
+    "Paper Summaries/xGPU Implementation Details.md",
     "Paper Summaries/Tensor Core Correlator.md",
+    "Notes/Bank Conflicts.md",
+    "Reports/Isolated Kernels Results (Report 1).md",
+    "Notes/Beamforming Flow.md",
+    "Notes/Correlation Matrix Flow.md",
+    "Reports-ncu/corr_combined_report.ncu-rep",
+    "Reports-ncu/isolated_beamformer_report.ncu-rep",
+    "Reports-ncu/isolated_correlator_report.ncu-rep",
+    "Reports-ncu",
     "Pasted image 20240515173757.png",
     "Pasted image 20240515173751.png",
-    "Home.md",
     "Pasted image 20240515173810.png",
-    "Paper Summaries/Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
     "Pasted image 20240515173606.png",
     "Pasted image 20240515173552.png",
     "Pasted image 20240515173511.png",

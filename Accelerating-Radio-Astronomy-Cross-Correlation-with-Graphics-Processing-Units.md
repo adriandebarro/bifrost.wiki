@@ -2,6 +2,7 @@ XGPU, is built using the following paper:
 
 Link:https://arxiv.org/pdf/1107.4264
 
+A more technical summary, with implementation details can be accessed ![here](xGPU%20Implementation%20Details.md)
 ### Abstract
 Present a highly parlallel implementation of the cross-correlation of time series data using GPUs Scalable to hundreds of independent inputs and suitable for the procesisng of signals from Large-N arays of many radio antennas. 
 

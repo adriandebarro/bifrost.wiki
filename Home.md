@@ -5,12 +5,11 @@ Each of the following reports contains the details of the introduced optimisatio
 1. Combined Correlation and Beamforming (pre xGPU Optmisations)
 2. Isolated Combined correlation and beamforming Reports
 
-
-
 Notes:
 1. [[IRA Technical Report]] (Early Summary)
 
 
 Optimisation Papers Summary:
 1. [[Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units]]
+	1. Technical details of this paper, [[xGPU Implementation Details]]
 2. [[Tensor Core Correlator]]
