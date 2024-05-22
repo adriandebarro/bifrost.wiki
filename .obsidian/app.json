@@ -1,5 +1,6 @@
 {
   "newFileLocation": "current",
   "newFileFolderPath": "Images",
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "Images"
 }

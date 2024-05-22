@@ -52,3 +52,35 @@ Top three curves show the performanc erof the Tensor Core Correlator as a functi
 
 # Discussion 
 Due to new hardware not necessarily following Moore's law when it comes to performance improvements. The results provided by xGPU fails for larger and larger workloads. the tensor cores are a disruptive tecvhnology and as it can be seen the performance introduced by tensor cores is astronomical compared to that achieved by xGPU...
+
+```
+Sidenote: if we had to make use of this approach, we would need to rearrange the data retreived for the beamforming, and make use of the following approach (of course it needs to be adapted in bare CUDA Kernels)
+```
+
+```
+data = numpy.random.randn(1000, 32, 48)   # time, channel, input
+data = data.astype(numpy.float32)         # beam, channel input
+coeffs = numpy.ones((1, 32, 48))
+
+for i in range(coeffs.shape[1]):
+    coeffs[:,i] = i/32.0
+
+coeffs = coeffs.astype(numpy.float32)
+beam = numpy.matmul(coeffs.transpose(1,0,2), data.transpose(1,2,0))
+beam = beam.transpose(2,0,1)               # time, channel, beam
+
+print('numpy.matmul:', beam[0,10,0])
+print('numpy manual:', (data[0,10,:]*coeffs[0,10,:]).sum())
+
+data = bifrost.ndarray(data, space='cuda')
+coeffs = bifrost.ndarray(coeffs, space='cuda')
+beam = bifrost.ndarray(shape=(32,1,1000), dtype=numpy.float32, space='cuda')
+
+l = bifrost.linalg.LinAlg()
+beam = l.matmul(1.0, coeffs.transpose(1,0,2), data.transpose(1,2,0), 0.0, beam)
+beam2 = beam.copy(space='system')
+beam2 = beam2.transpose(2, 0, 1)
+print('bifrost:', beam2[0,10,0])
+```
+
+The reshuffiling of data might be a problem, but there should be some support from CUDA for this...

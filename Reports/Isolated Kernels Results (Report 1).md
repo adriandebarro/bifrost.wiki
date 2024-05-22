@@ -36,7 +36,16 @@ The timing results that were measured on Gluttony are as follows:
 
 For each of these runs we will be computing the a report to further analyse gpu occupancy amongst other metrics.
 
-1. [[]]
+
+
+
+### Update 1: 
+There was an error in the correlator, since we combined them we were replicating the correlation process for the 64 beams, each z idx essentially increasing the amount of writes to global memory. 
+
+The revised Performance results on WSL for 10 iterations are:
+1. Same performance achieved for the isolated beamformer
+2. Isolated correlator took a total of 353.073 ms for an average kernel performance of **35.3072** ms per iteration
+3. Combined beamformer took a total of 812.241 ms, each iteration taking an average of **81.224** ms 
 
 
 
