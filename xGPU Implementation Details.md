@@ -27,7 +27,7 @@ The authors propose two improvements on how to improve the performance. The impr
 # Tiling Strategy
 
 The tiling strategy's AI can be described using the following function:
-![[Pasted image 20240516161450.png]]
+![[./Images/Pasted image 20240516161450.png]]
 
 where I represents the integration process (for our case the maximum is 64 time samples), m and n represent the column and row sizes. 
 
@@ -48,7 +48,7 @@ The authors show in section 4, how this limitation can be overcome on architectu
 ## X-Engine Kernel Implementation
 
 ### Mapping the X-engine to the Fermi Memory hierarchy
-![[Pasted image 20240516163129.png]]
+![[./Images/Pasted image 20240516163129.png]]
 Table above highlights the arithmetic intensity required to acieve peakfperforamnce when transfering data from each of the memory spaces available. 
 
 ```Side Note:
@@ -113,7 +113,7 @@ Sidenote: This should be the elements that are stored to register memory?
 ```
 
 The grid dimensions are set to:
-![[Pasted image 20240516190630.png]]
+![[./Images/Pasted image 20240516190630.png]]
 
 $\vec{G}$ is in essence the grid dimension of our 
 
@@ -121,9 +121,9 @@ $\vec{G}$ is in essence the grid dimension of our
 Sidenote: R refers to the elements found in register, while T refers to the block dimensions. N is the total number of Antennas. therefore our Grid will have a total size of (Baseline Blocks, F channels). The interesting part is that the authors **Accumulate for a total of I**. In our case this would not make sense, but this is not mentioned in description, but can only improve performance. 
 
  ```
-![[Pasted image 20240517224245.png]]
-![[Pasted image 20240517121436.png]]
-![[Pasted image 20240517224952.png]]
+![[./Images/Pasted image 20240517224245.png]]
+![[./Images/Pasted image 20240517121436.png]]
+![[./Images/Pasted image 20240517224952.png]]
 ## Kernel Implementation Details
 
 In this section we will go over the description of the kernels in question  
@@ -148,7 +148,7 @@ Reading the columnd, each warp will request  $16 R_y(32/T_x)$ bytes where $32/T_
 
 **Remember the antenna data is the same for the row and column** As it is the same data. So Technically all this data should all be in Cache by the time we get to the reading of the  
 
-![[Pasted image 20240518003341.png]]
+![[./Images/Pasted image 20240518003341.png]]
 The above results present the performance for the X-Engine kernel. For the following results simple optimisations were done, eg loop unrolling. 
 
 Kernels 1,2 and 3 show a fixed kernel with differing sizes of tile sizes. We see negiligible increase in the performance, which the authors suggest that the bottle neck is not the device-memory bandwidth. For disabled cache, the performinace is essentially flat, showing that the imrpvement with increasing thread block size is due to increased data reuse. 
