@@ -38,7 +38,7 @@ Rayleigh's criterion is a key concept in the field of optics, particularly when 
 ##### Definition of criterion
 For a circlar apertuire the criterion can be expressed as follows: 
 
-![[./Images/Pasted image 20240515173133.png]]
+![[Images/Pasted image 20240515173133.png]]
 ![[Pasted image 20240515173237.png]]
 
 So, to see further away, we would need bigger and bigger diamters for our telescopes, that is why interferometry is so powerful. 
