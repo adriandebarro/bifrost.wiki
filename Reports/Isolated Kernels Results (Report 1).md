@@ -48,6 +48,11 @@ The revised Performance results on WSL for 10 iterations are:
 3. Combined beamformer took a total of 812.241 ms, each iteration taking an average of **81.224** ms 
 
 
+xGPU Performance Hardware Managed Cache:
+
+
+
+
 
 
 

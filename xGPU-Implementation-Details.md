@@ -153,14 +153,124 @@ The above results present the performance for the X-Engine kernel. For the follo
 
 Kernels 1,2 and 3 show a fixed kernel with differing sizes of tile sizes. We see negiligible increase in the performance, which the authors suggest that the bottle neck is not the device-memory bandwidth. For disabled cache, the performinace is essentially flat, showing that the imrpvement with increasing thread block size is due to increased data reuse. 
 
-TODO: Implement this tiling procedure as a seperate kernel and compare the performance of these results with the current implementation of the correlation process. 
+TODO:
+- [x] Implement the first version of the Hardware Managed Caching Correlation Code 
+- [x] Implement  benchmarking tool 
+- [x] Implement simple verification code 
+- [ ] Implement Complex verificatio code (use a different base value for each antenna (vary the imaginary number))
+- [x] Run Benchmarking for a different tiles and register pairs 
+- [ ] Profile performance 
 
+### Software Managed Cache Implementation
+
+**Summary** Software managed cache implementation is all about exploiting the shared memory. In doing so different threads can partially load different sections of the column or the row. There is an interesting utilisation of the Texture Cache. They do not use this cache for the interpolation capabilities provided by the Texture Cache, but to reduce the pointer arithmeric operations when reading data. More on this later:
+
+Software managed caching implementation requires that all threads together load the necessary data so that block (of size ($T_x \times T_y$) & ($R_x \times R_y$)) can work together. In total given the previous tile sizes, we need 
+
+$$
+4(R_xT_X + R_yT_y)
+$$
+numbers to load into shared memory. Important thing is that the numbers should only be loaded once in memory. 
+Each Tile requires this amount of data to solve the correlation matrix (per block). 
+
+$$\frac{4(R_xT_X + R_yT_y)}{v} = T_xT_y$$
+
+Where $v$ is equal to the number of floats that each thread is in charge to load. Therefore for a $V$ equal to 2, it would equate to a float2. 
+
+In this approach, the first $4 R_xT_x /V$ load the required row, while the remaining threads will take care of the column, where 
+
+$$ 4R_xT_y/V = T_xT_y - 4R_xT_x/V$$
+
+Therefore we have a constraint of the values that V can have, since the resulting thread count for column loading cannot be smaller than 0. 
+
+Warp divergence will not be a problem since the warps are never split between row and column loads. So tile sizes must be a multiple of 32. A single warp will take care of a column, while another warp would take care of loading the required column. Warp dependant branching does not occur in the accumulation phase, since all memory address pointers for each thread are computed prior to the accumulation loop and are then simply iterated buy a constant amount at each iteration of the loop. 
+
+IMP: Full bandwidth to device memory on both row and column reads is obtained by employing a different thread ordering scehe for the memory reads form that used for the computation. 
+
+Writes to and the subsequen reads from shared memory are performaned, **the access patterns are chosen to avoid bank conflicts** that is **adjacent threads store 32 bit words in adjacent memory banks**
+
+This might require some more work from our side. Given that our antenna signals are in fact of type uint16. remember we can also make use of the fused multiply add to improve the performance of our code.
 # Code
 
+## Hardware Managed Caching Implementation
+
+```
+	// get the index of the current block
+    unsigned block_idx = blockIdx.x;
+    unsigned chan_idx = blockIdx.y;
+    uint2 tileSize = {blockDim.x, blockDim.y};
+
+    // get the index of the current thread
+    unsigned thread_idx = threadIdx.x;
+
+    // ----------------- Correlation Baselines Computation -----------------
+
+  
+
+    // computing the current starting idx for the current block
+    int tile_size = register_dim.x * blockDim.x * register_dim.y * blockDim.y;
+    // starting baseline idx for current channel
+    int output_starting_idx =  gridDim.x * blockIdx.y * tile_size;
+
+    // compute bx and by
+    int b_y = floor(- 0.5f + sqrtf(0.25f + 2.0f * block_idx));
+    int b_x = block_idx - b_y * (b_y + 1) / 2;
+
+    // this gives us the elmenet indices
+    int i = ((int)register_dim.x) * (b_x * blockDim.x + threadIdx.x);
+    int j = ((int)register_dim.y) * (b_y * blockDim.y + threadIdx.y);
+
+    for(int y_idx = 0; y_idx < register_dim.y; y_idx++)
+    {
+        for(int x_idx = 0; x_idx < register_dim.x; x_idx++)
+        {
+            int current_i = i + x_idx;
+            int current_j = j + y_idx;
+            // we need to skip these cases
+            if(current_i > current_j)
+            {
+                break;
+            }
+
+            float2 integ_res = {0.0f, 0.0f};
+            // we will be integrating over all timesteps for now to see the performance
+
+            for(int ts_idx = 0; ts_idx < integration; ts_idx++)
+            {      
+                // compute the starting index of the current timesample and channel
+                int startIdx = (nchan * nants * ts_idx) + nants * chan_idx;
+
+                input_t* pData = input + startIdx;
+                
+                // get the data for the two antennas from shared memory
+                input_t native_ant_1_data = pData[i + x_idx];
+                input_t native_ant_2_data = pData[j + y_idx];
+
+                float2 ant_1_data = {(float)native_ant_1_data.real, (float)native_ant_1_data.imag};
+
+                float2 ant_2_data = {(float)native_ant_2_data.real, (float)native_ant_2_data.imag};
+
+                // complex multiply
+                float2 res = complexMultiply(ant_1_data, ant_2_data);
+                integ_res.x += res.x;
+                integ_res.y += res.y;
+            }
+
+            // corresponding baseline idx          number of baselines per channel * channel idx
+
+            int output_idx = blockIdx.y * tile_size + y_idx * register_dim.x + x_idx;
+
+            correlation_output[output_starting_idx + output_idx].x = integ_res.x;
+            correlation_output[output_starting_idx + output_idx].y = integ_res.y;
+        }  
+    }
+    
+    return;
+```
 
 
 
 
-
+## Software Managed Caching Kernel
 
 
