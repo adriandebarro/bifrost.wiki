@@ -157,9 +157,9 @@ TODO:
 - [x] Implement the first version of the Hardware Managed Caching Correlation Code 
 - [x] Implement  benchmarking tool 
 - [x] Implement simple verification code 
-- [ ] Implement Complex verificatio code (use a different base value for each antenna (vary the imaginary number))
+- [x] Implement Complex verificatio code (use a different base value for each antenna (vary the imaginary number))
 - [x] Run Benchmarking for a different tiles and register pairs 
-- [ ] Profile performance 
+- [x] Profile performance 
 
 ### Software Managed Cache Implementation
 

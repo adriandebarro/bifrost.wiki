@@ -8,12 +8,36 @@
         "type": "tabs",
         "children": [
           {
-            "id": "ce06190fd6c0de1e",
+            "id": "cd1d9560af18277f",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Reports/Software Managed Correlator.md",
+                "file": "Implementing Correlation Optimisations.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "e962853c27dbfe13",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Home.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "5f2bbddeb79f026c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Home.md",
                 "mode": "source",
                 "source": false
               }
@@ -38,8 +62,19 @@
                 "file": "Images/Pasted image 20240515173751.png"
               }
             }
+          },
+          {
+            "id": "fe0ff16d09ff8920",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "Images/Pasted image 20240625155503.png"
+              }
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -105,7 +140,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Reports/Software Managed Correlator.md",
+                "file": "Home.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -122,7 +157,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Reports/Software Managed Correlator.md",
+                "file": "Home.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -145,7 +180,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Reports/Software Managed Correlator.md"
+                "file": "Home.md"
               }
             }
           }
@@ -167,40 +202,43 @@
       "copilot:Copilot Chat": false
     }
   },
-  "active": "ce06190fd6c0de1e",
+  "active": "5f2bbddeb79f026c",
   "lastOpenFiles": [
-    "Reports-ncu/report_2048_hm_2_2_8_8.ncu-rep",
-    "Reports-ncu/report_2048_sm_2_2_8_8.ncu-rep",
-    "PerfResultsExcel/PreliminaryRes/C7B3A430",
+    "PerfResultsExcel/PreliminaryRes/correlation_sm_hm_perf.xlsx",
     "Reports/Optimising SM Implementation.md",
-    "Reports/HW-xGPU-Preliminary-Runs.md",
-    "Reports/Software Managed Correlator.md",
-    "PerfResultsExcel/PreliminaryRes/64-antennas.xlsx",
-    "PerfResultsExcel/PreliminaryRes/85FE6430",
-    "PerfResultsExcel/PreliminaryRes/~$64-antennas.xlsx",
-    "PerfResultsExcel/PreliminaryRes",
-    "PerfResultsExcel/New folder",
-    "PerfResultsExcel",
-    "New folder",
-    "xGPU-Implementation-Details.md",
-    "Accelerating-Radio-Astronomy-Cross-Correlation-with-Graphics-Processing-Units.md",
-    "Reports/Isolated Kernels Results (Report 1).md",
-    "Reports-ncu/sm_report.ncu-rep",
     "Home.md",
-    "Reports/2024-05-23-hardware_managed_caching_xgpu.md",
-    "xGPU Implementation Details.md",
-    "Images/Pasted image 20240518003341.png",
-    "Optimising/Coalescing.md",
-    "Images/Pasted image 20240517224952.png",
-    "Images/Pasted image 20240517224245.png",
-    "Images/Pasted image 20240517224243.png",
+    "Reports/Software Managed Correlator.md",
+    "Reports/HW-xGPU-Preliminary-Runs.md",
+    "Implementing Correlation Optimisations.md",
     "Tensor-Core-Correlator.md",
-    "Images/Pasted image 20240515173300.png",
+    "xGPU-Implementation-Details.md",
+    "Reports/Isolated Kernels Results (Report 1).md",
+    "Accelerating-Radio-Astronomy-Cross-Correlation-with-Graphics-Processing-Units.md",
+    "Improving Beamforming.md",
+    "xGPU Implementation Details.md",
+    "Images/Pasted image 20240626153631.png",
+    "Reports-ncu/less_shfl_opt.ncu-rep",
+    "Images/Pasted image 20240625160503.png",
+    "Images/Pasted image 20240515173047.png",
+    "Optimising/Coalescing.md",
+    "Images/Pasted image 20240625155503.png",
+    "Images/Pasted image 20240515173751.png",
+    "Images/Pasted image 20240515173757.png",
+    "Reports-ncu/less_performance.ncu-rep",
+    "Images/Pasted image 20240613230444.png",
+    "Reports-ncu/report_sm_warp_opt_v_8.ncu-rep",
+    "Reports-ncu/report_sm_warp_opt_v_4_7_dbg.ncu-rep",
+    "Images/Pasted image 20240613193237.png",
+    "Images/Pasted image 20240613193212.png",
+    "Images/Pasted image 20240613193144.png",
+    "Reports-ncu/report_sm_warp_opt_v_4_7.ncu-rep",
+    "Reports-ncu/report_sm_warp_opt_v_4_6.ncu-rep",
+    "Reports-ncu/report_sm_warp_opt_v_4_5.ncu-rep",
+    "Reports-ncu/report_sm_warp_opt_v_4_4.ncu-rep",
+    "Reports-ncu/report_sm_warp_opt_v_4_3.ncu-rep",
+    "Reports-ncu/report_sm_warp_opt_v_4_2.ncu-rep",
+    "Reports/2024-05-23-hardware_managed_caching_xgpu.md",
     "Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
-    "Images/Pasted image 20240517121436.png",
-    "Images/Pasted image 20240516190630.png",
-    "Images/Pasted image 20240516163129.png",
-    "Images/Pasted image 20240516161450.png",
     "Paper Summaries/xGPU Implementation Details.md",
     "Paper Summaries/Tensor-Core-Correlator.md",
     "Paper Summaries/Accelerating-Radio-Astronomy-Cross-Correlation-with-Graphics-Processing-Units.md",
@@ -209,8 +247,6 @@
     "Notes/Bank Conflicts.md",
     "Notes/Beamforming Flow.md",
     "Notes/Correlation Matrix Flow.md",
-    "Images/Pasted image 20240515173757.png",
-    "Notes/IRA Technical Report.md",
-    "Untitled.md"
+    "Notes/IRA Technical Report.md"
   ]
 }
