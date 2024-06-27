@@ -140,7 +140,7 @@ Warp 0 Loads the row data, while warp one will load the column data, this method
 
 This approach is still based on the tiling method, however, the column data is only loaded on the fly by the first element of each row, requiring less shared memory access. ( we may be introducing still some warp divergence)
 
-!()[Images/Pasted image 20240625155503.png]
+!()[./Images/Pasted image 20240625155503.png]
 
 Profiling a base implementation (attached to commit: https://github.com/ledatelescope/bifrost/commit/8d148e35b175573e957f337dd1e5a04bec7939ea)
 
