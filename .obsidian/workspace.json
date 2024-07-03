@@ -37,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "Improving Beamforming.md",
                 "mode": "source",
                 "source": false
               }
@@ -103,7 +103,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "path:\"Reports-ncu/\" ",
+                "query": "images",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -140,7 +140,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Home.md",
+                "file": "Improving Beamforming.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -157,7 +157,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Home.md",
+                "file": "Improving Beamforming.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -180,7 +180,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Home.md"
+                "file": "Improving Beamforming.md"
               }
             }
           }
@@ -204,17 +204,22 @@
   },
   "active": "5f2bbddeb79f026c",
   "lastOpenFiles": [
+    "Optimising/Shared Memory.md",
+    "Reports-ncu/bf_looped_kernel_dbg.ncu-rep",
+    "Reports-ncu/bf_shfl_opt.ncu-rep",
+    "Implementing Correlation Optimisations.md",
+    "Reports-ncu/beamformer_sm_opt.ncu-rep",
+    "Accelerating-Radio-Astronomy-Cross-Correlation-with-Graphics-Processing-Units.md",
+    "Reports-ncu/scaled_beamforming_report.ncu-rep",
+    "Improving Beamforming.md",
+    "Home.md",
     "PerfResultsExcel/PreliminaryRes/correlation_sm_hm_perf.xlsx",
     "Reports/Optimising SM Implementation.md",
-    "Home.md",
     "Reports/Software Managed Correlator.md",
     "Reports/HW-xGPU-Preliminary-Runs.md",
-    "Implementing Correlation Optimisations.md",
     "Tensor-Core-Correlator.md",
     "xGPU-Implementation-Details.md",
     "Reports/Isolated Kernels Results (Report 1).md",
-    "Accelerating-Radio-Astronomy-Cross-Correlation-with-Graphics-Processing-Units.md",
-    "Improving Beamforming.md",
     "xGPU Implementation Details.md",
     "Images/Pasted image 20240626153631.png",
     "Reports-ncu/less_shfl_opt.ncu-rep",
@@ -232,11 +237,6 @@
     "Images/Pasted image 20240613193212.png",
     "Images/Pasted image 20240613193144.png",
     "Reports-ncu/report_sm_warp_opt_v_4_7.ncu-rep",
-    "Reports-ncu/report_sm_warp_opt_v_4_6.ncu-rep",
-    "Reports-ncu/report_sm_warp_opt_v_4_5.ncu-rep",
-    "Reports-ncu/report_sm_warp_opt_v_4_4.ncu-rep",
-    "Reports-ncu/report_sm_warp_opt_v_4_3.ncu-rep",
-    "Reports-ncu/report_sm_warp_opt_v_4_2.ncu-rep",
     "Reports/2024-05-23-hardware_managed_caching_xgpu.md",
     "Accelerating Radio Astronomy Cross-Correlation with Graphics Processing Units.md",
     "Paper Summaries/xGPU Implementation Details.md",
